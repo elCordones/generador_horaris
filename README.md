@@ -1,212 +1,152 @@
-# 📅 Generador d'Horaris Escolars
+<div align="center">
+  <img src="web-app/public/favicon.svg" alt="Logo Generador d'Horaris Escolars" width="96" height="96">
+
+  <h1>Generador d'Horaris Escolars</h1>
+
+  <p>
+    <strong>Aplicació web SPA oberta i 100 % <em>client-side</em> per a la confecció algorítmica (motor CSP), optimització i edició d'horaris d'Infantil i Primària.</strong>
+  </p>
+
+  <p>
+    <a href="https://elcordones.github.io/generador_horaris/"><img src="https://img.shields.io/badge/Demo-GitHub%20Pages-2563eb?style=flat-square&logo=githubpages&logoColor=white" alt="Demo GitHub Pages"></a>
+    <img src="https://img.shields.io/badge/Versi%C3%B3-3.4.0-0ea5e9?style=flat-square" alt="Versió 3.4.0">
+    <img src="https://img.shields.io/badge/Motor-CSP%20Web%20Worker-10b981?style=flat-square&logo=react&logoColor=white" alt="React 19 + CSP Web Worker">
+    <a href="LICENSE"><img src="https://img.shields.io/badge/Codi-AGPL%20v3-f97316?style=flat-square&logo=gnu&logoColor=white" alt="Llicència codi AGPL v3"></a>
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/"><img src="https://img.shields.io/badge/Continguts-CC%20BY--SA%204.0-64748b?style=flat-square&logo=creativecommons&logoColor=white" alt="CC BY-SA 4.0"></a>
+  </p>
+
+  <p>
+    <a href="https://elcordones.github.io/generador_horaris/"><strong>🌐 Obrir l'Aplicació en directe</strong></a>
+    &nbsp;·&nbsp;
+    <a href="#-guia-ràpida-dús"><strong>🚀 Guia d'ús</strong></a>
+    &nbsp;·&nbsp;
+    <a href="GUIA_US_USUARI.md"><strong>📖 Manual complet</strong></a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/elCordones/generador_horaris/issues"><strong>🐛 Informar d'un error o millora</strong></a>
+  </p>
+</div>
+
+---
+
+## 📸 Vista prèvia de l'aplicació
 
 <p align="center">
-  <img src="./web-app/src/assets/hero.png" alt="Generador d'Horaris Escolars" width="160" style="border-radius: 16px; margin-bottom: 12px;" />
+  <img src="docs/screenshots/home-light.png" alt="Pantalla principal de l'assistent del Generador d'Horaris Escolars" width="100%">
 </p>
 
-<p align="center">
-  <strong>Aplicació web oberta, ràpida i intuïtiva per a la confecció, optimització i gestió d'horaris lectius en centres d'Educació Infantil i Primària.</strong>
-</p>
-
-<p align="center">
-  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React_19-20232A?logo=react&logoColor=61DAFB" alt="React 19"></a>
-  <a href="https://vite.dev/"><img src="https://img.shields.io/badge/Vite_8-646CFF?logo=vite&logoColor=white" alt="Vite 8"></a>
-  <a href="https://tailwindcss.com/"><img src="https://img.shields.io/badge/Tailwind_CSS_v4-38B2AC?logo=tailwind-css&logoColor=white" alt="Tailwind CSS"></a>
-  <a href="https://www.gnu.org/licenses/agpl-3.0.html"><img src="https://img.shields.io/badge/Codi-AGPL_v3-blue.svg" alt="Llicència Codi AGPL v3"></a>
-  <a href="https://creativecommons.org/licenses/by-sa/4.0/"><img src="https://img.shields.io/badge/Continguts-CC_BY--SA_4.0-orange.svg" alt="Llicència Continguts CC BY-SA 4.0"></a>
-  <a href="https://rgpd.cat/"><img src="https://img.shields.io/badge/Privacitat-100%25_Client--Side-22c55e.svg" alt="Privacitat 100% Client-Side"></a>
-</p>
-
----
-
-## 🌐 Accés Directe a l'Aplicació
-
-Pots utilitzar l'aplicació en línia directament sense instal·lar cap programa al teu ordinador:
-
-👉 **[Obrir el Generador d'Horaris Escolars](https://elcordones.github.io/generador_horaris/)** *(desplegat a GitHub Pages)*
-
-> [!TIP]
-> **Instal·lable en 1 clic (App d'escriptori / PWA):** Des de Google Chrome o Microsoft Edge, pots fer clic a la icona de la barra d'adreces **"Instal·lar aplicació"** per tenir una icona directa a l'escriptori del teu ordinador. Funciona fins i tot **sense connexió a Internet**!
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/schedule-editor.png" alt="Graella interactiva d'horaris generada pel motor CSP amb edició Drag & Drop" width="100%">
+      <br>
+      <sub><b>Graella interactiva generada pel motor CSP amb Drag &amp; Drop i desfer (Ctrl+Z)</b></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/settings-multietapa.png" alt="Configuració del centre amb franges multi-etapa Infantil i Primària" width="100%">
+      <br>
+      <sub><b>Configuració Multi-Etapa (Infantil I3–I5 i Primària 1r–6è) i logotip oficial</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="docs/screenshots/export-pdf-excel.png" alt="Exportació oficial d'horaris a PDF vectorial i Excel formatat" width="85%">
+      <br>
+      <sub><b>Exportació oficial en PDF vectorial (per grups, mestres i aules) i Excel (.xlsx)</b></sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## ✨ Característiques Principals
+## 🎯 Què és i a qui s'adreça?
 
-### 🎨 1. Suport Multi-Etapa Nadiu (Infantil I3-I5 vs Primària 1r-6è)
-* **Franges horàries diferenciades:** Defineix esquemes de temps específics per a Infantil (*Hàbits d'entrada, Ambients d'aprenentatge, Racons, Esbarjo propi*) i Primària (*Sessions lectives ordinàries*).
-* **Àmbits i Àrees curriculars intel·ligents:** Suggeriments automàtics d'assignatures segons l'etapa del grup, amb modal personalitzable per afegir matèries pròpies de centre (Robòtica, Teatre, Filosofia, Escacs...).
-* **Detecció de conflictes creuats:** L'algorisme comprova intervals en minuts reals per garantir que els especialistes compartits (Anglès, Música, Educació Física / Psicomotricitat) o els espais comuns (Gimnàs, Aula de Psicomotricitat) no tinguin cap solapament.
+**Generador d'Horaris Escolars** és una aplicació web oberta que substitueix les hores d'encaix manual en fulls de càlcul per un **motor algorítmic de satisfacció de restriccions (CSP)** que executa milers d'iteracions en segon pla sense bloquejar el navegador. Admet les particularitats reals dels centres d'**Educació Infantil (I3–I5)** i **Educació Primària (1r–6è)**, incloent-hi especialistes compartits, aules comunes i franges horàries independents per etapa.
 
-### ⚡ 2. Motor de Càlcul CSP en Fil Secundari (Web Worker)
-* **Interfície sempre fluida:** La resolució matemàtica de restriccions lectives (*Constraint Satisfaction Problem*) s'executa en un Web Worker independent (`solverWorker.js`).
-* **Resolució ultraràpida:** Generació completa d'horaris en mil·lisegons, amb detecció prèvia de colls d'ampolla i avisos preventius abans de calcular.
-
-### 📥 3. Plantilla Excel Reorganitzada en 6 Fulls (`excelTemplate.js`)
-* Permet als equips directius preparar les dades des de qualsevol full de càlcul Excel:
-  1. `1_CENTRE`: Nom de la institució, curs escolar i criteris generals.
-  2. `2_FRANGES`: Hores d'inici i finalització diferenciades per dia i etapa.
-  3. `3_MESTRES`: Noms de la plantilla docent amb reconeixement d'especialitat entre parèntesis `Nom (Educació Física, Tutor 5è A)`.
-  4. `4_GRUPS_I_AULES`: Llistat de grups classe amb assignació d'etapa (*Infantil* / *Primària*) i espais específics.
-  5. `5_ACTIVITATS`: Matèries, cotutories, aules especials i durada de sessió.
-  6. `6_INSTRUCCIONS`: Guia integrada amb exemples reals per emplenar fàcilment el document.
-
-### 🖱️ 4. Visualitzador i Editor Interactiu (Drag & Drop + Desfer `Ctrl+Z`)
-* **3 Vistes flexibles:** Visió per **Grup Classe**, per **Mestre** o vista **Màster de Centre**.
-* **Retocs manuals fàcils:** Arrossega qualsevol sessió d'una franja a una altra amb el ratolí.
-* **Historial complet de canvis:** Desfés qualsevol error en un instant prement `Ctrl+Z` o el botó de desfer.
-
-### 🖨️ 5. Exportació Professional en PDF i Excel
-* **Logotip oficial del centre:** Puja l'escut o logotip de la teva escola des de la configuració i s'incrustarà automàticament a la capçalera de tots els documents.
-* **Informes llestos per imprimir:** Horaris individuals per a cada docent, horaris de grup per penjar a l'aula i graella mestra general per a la sala de mestres.
-
-### ⏱️ 6. Mòduls Flexibles i Ordenació Cronològica
-* Suport directe per a mòduls de **30 minuts, 45 minuts, 50 minuts, 1 hora, 1.5 hores o 2 hores**.
-* Botó **`Ordenar Cronològicament`** i nanses d'arrossegar (`GripVertical`) per ordenar les franges del dia de matí a tarda en 1 sol clic.
-
-### 🔒 7. Privacitat Total (100% Client-Side / RGPD)
-* **Zero servidors externs:** Totes les dades (noms de mestres, grups i configuracions) es processen exclusivament a la memòria del navegador de l'usuari i al seu `localStorage`.
-* **Seguretat escolar garantida:** Compliment absolut del Reglament General de Protecció de Dades (RGPD) sense dependre de bases de dades a tercers.
+* **Destinataris:** Equips directius, caps d'estudis, coordinacions pedagògiques i claustres d'Educació Infantil i Primària.
+* **Privacitat total (RGPD):** Execució **100 % *client-side*** al navegador. Els noms dels mestres, la configuració del centre i els fitxers `.xlsx` / `.json` no s'envien mai a cap servidor extern.
 
 ---
 
-## 🚀 Guia Ràpida d'Ús
+## ✨ Funcionalitats principals
 
-```mermaid
-flowchart LR
-    A["1. Mestres & Disponibilitat"] --> B["2. Grups & Etapes"]
-    B --> C["3. Activitats & Durades"]
-    C --> D["4. Generar & Retocar"]
-    D --> E["5. Exportar PDF & Excel"]
-```
-
-1. **👥 Pas 1 - Equip Docent:** Afegeix els mestres de l'escola i marca la seva disponibilitat o reduccions horàries.
-2. **🏫 Pas 2 - Grups i Etapes:** Crea els grups classe assignant-los l'etapa corresponent (**Infantil** o **Primària**).
-3. **📚 Pas 3 - Activitats:** Assigna matèries, àmbits, hores setmanals, mestres tutors i especialistes.
-4. **⚡ Pas 4 - Generació:** Prem **`Generar Horari Ara`**. El motor trobarà l'assignació òptima evitant solapaments.
-5. **🖨️ Pas 5 - Retoc i Exportació:** Ajusta sessions manuals amb Drag & Drop si cal i descarrega els documents en PDF o Excel llestos per imprimir.
+* **Suport Multi-Etapa natiu (Infantil I3–I5 i Primària 1r–6è):** Franges horàries independents (*Hàbits, Racons, Ambients, Esbarjos*) amb resolució creuada de conflictes quan mestres especialistes (Anglès, Música, EF/Psicomotricitat) o aules es comparteixen entre etapes.
+* **Motor CSP en fil secundari (Web Worker):** Càlcul intensiu fora del fil principal per mantenir la interfície fluida a 60 fps, amb validació prèvia d'hores i restriccions abans de generar.
+* **Sessions mixtes i franges flexibles:** Suport natiu per a mòduls de 30m, 45m, 50m, 1h, 1.5h i 2h, reordenació Drag & Drop i ordenació cronològica en 1 clic.
+* **Plantilla Excel intel·ligent en 6 pestanyes (`ExcelJS`):** Importació i exportació directa en `.xlsx`, reconeixent especialitats entre parèntesis (ex. `Joan Garcia (Educació Física, Tutor 5è A)`).
+* **Editor interactiu d'horaris:** Retoc manual mitjançant **Drag & Drop** amb detecció immediata de col·lisions de mestres o espais i historial de desfer (`Ctrl+Z`).
+* **Exportació oficial llesta per imprimir:** Informes **PDF vectorials** (`jsPDF`) i graelles **Excel** amb el **logotip oficial del centre**, còpia de seguretat local en `.json` i persistència automàtica a `localStorage`.
 
 ---
 
-## 🛠️ Tecnologies Utilitzades
+## 🚀 Guia ràpida d'ús
 
-| Tecnologia | Finalitat |
-| :--- | :--- |
-| **React 19** | Biblioteca declarativa d'interfícies d'usuari d'última generació |
-| **Vite 8** | Eina de desenvolupament ultraràpida i empaquetador de producció |
-| **Tailwind CSS v4** | Motor d'estils modern basat en utilitats amb suport de mode fosc |
-| **Web Workers API** | Càlcul de l'algorisme en un fil d'execució secundari no bloquejant |
-| **ExcelJS** | Generació, lectura i estil avançat de fulls de càlcul `.xlsx` |
-| **jsPDF & jsPDF-AutoTable** | Generació de documents vectorials i graelles en format PDF |
-| **Lucide React** | Conjunt d'icones vectorials netes i consistents |
-| **Canvas Confetti** | Animacions visuals de celebració en completar càlculs amb èxit |
+### Opció 1: Directament en línia (sense instal·lació)
+1. Obre **[https://elcordones.github.io/generador_horaris/](https://elcordones.github.io/generador_horaris/)** des de Chrome, Edge, Firefox o Safari.
+2. Explora l'aplicació amb les **dades d'exemple precarregades** o descarrega la **plantilla Excel de 6 pestanyes** des de la barra superior per carregar el teu centre.
 
----
-
-## 💻 Entorn de Desenvolupament Local
-
-Si vols descarregar el repositori i contribuir al codi o executar-lo al teu equip local:
-
-### Requisits previs
-* [Node.js](https://nodejs.org/) v18.0 o superior
-* [npm](https://www.npmjs.com/) v9.0 o superior
-
-### Instal·lació pas a pas
-
-```bash
-# 1. Clonar el repositori
-git clone https://github.com/elCordones/generador_horaris.git
-
-# 2. Entrar al directori de l'aplicació
-cd generador_horaris/web-app
-
-# 3. Instal·lar les dependències del projecte
-npm install
-
-# 4. Iniciar el servidor local de desenvolupament
-npm run dev
-```
-
-L'aplicació s'obrirà automàticament a `http://localhost:5173/`.
-
-### Comandes disponibles
-
-* `npm run dev`: Inicia el servidor de desenvolupament amb recàrrega en calent (*HMR*).
-* `npm run build`: Compila i minifica el projecte per a producció a la carpeta `web-app/dist/`.
-* `npm run lint`: Executa l'analitzador de codi estàtic ràpid `oxlint`.
-* `npm run preview`: Previsualitza el paquet de producció generat en local.
+### Opció 2: Execució en local (React 19 + Vite 8)
+1. Clona el repositori i instal·la les dependències:
+   ```bash
+   git clone https://github.com/elCordones/generador_horaris.git
+   cd generador_horaris/web-app
+   npm install
+   ```
+2. Inicia el servidor local o compila la versió de producció:
+   ```bash
+   npm run dev     # Entorn de desenvolupament (http://localhost:5173)
+   npm run build   # Compilació optimitzada a web-app/dist/
+   ```
 
 ---
 
-## 📂 Estructura del Projecte
+<details>
+<summary><strong>🧱 Arquitectura tècnica i estructura del projecte</strong></summary>
+
+Aplicació SPA desenvolupada amb **React 19**, **Vite 8**, **Tailwind CSS v4**, **Web Workers API**, **ExcelJS** i **jsPDF**, desplegada automàticament a GitHub Pages via GitHub Actions.
 
 ```text
-├── .github/
-│   └── workflows/
-│       └── deploy.yml            # CI/CD per a desplegament automàtic a GitHub Pages
+generador_horaris/
+├── .github/workflows/
+│   └── deploy.yml                  # CI/CD automàtic a GitHub Pages
 ├── web-app/
-│   ├── public/                   # Fitxers estàtics i favicons
-│   ├── src/
-│   │   ├── assets/               # Imatges i logotips
-│   │   ├── components/           # Components React de la interfície
-│   │   │   ├── ActivitiesTab.jsx        # Gestió d'activitats i àmbits
-│   │   │   ├── ExportTab.jsx            # Mòdul d'impressió i exportació
-│   │   │   ├── GenerateTab.jsx          # Llançador del motor de càlcul
-│   │   │   ├── GlobalBlocksTab.jsx      # Bloquejos i hores fixes de centre
-│   │   │   ├── GroupsTab.jsx            # Gestió de grups i aules
-│   │   │   ├── Header.jsx               # Barra superior i accions principals
-│   │   │   ├── ScheduleViewTab.jsx      # Taules d'horari amb Drag & Drop
-│   │   │   ├── SchoolSettingsModal.jsx  # Paràmetres generals del centre
-│   │   │   ├── TeachersTab.jsx          # Gestió de la plantilla docent
-│   │   │   ├── TimeSlotsModal.jsx       # Editor de franges horàries
-│   │   │   ├── ValidationTab.jsx        # Diagnòstic previ de viabilitat
-│   │   │   └── WizardNav.jsx            # Selector de passos guiats
-│   │   ├── utils/                # Lògica de negoci i càlculs
-│   │   │   ├── excelTemplate.js         # Generador i lector de plantilles Excel
-│   │   │   ├── exporters.js             # Motors de renderitzat PDF i Excel
-│   │   │   ├── sampleData.js            # Dades inicials i suggeriments curriculars
-│   │   │   ├── solver.js                # Algorisme CSP de resolució
-│   │   │   ├── solverWorker.js          # Web Worker en fil independent
-│   │   │   └── validation.js            # Validador de regles i restriccions
-│   │   ├── App.jsx               # Component arrel i gestió d'estat global
-│   │   ├── main.jsx              # Punt d'entrada de l'aplicació
-│   │   └── index.css             # Estils globals i Tailwind CSS
-│   ├── package.json              # Dependències i scripts
-│   └── vite.config.js            # Configuració de Vite amb rutes relatives
-├── DOCUMENTACIO_TECNICA.md       # Arquitectura detallada del codi
-├── GUIA_US_USUARI.md             # Manual d'usuari per a equips directius
-├── PROJECT_STATUS.md             # Estat actual, punt de control i roadmap
-└── LICENSE                       # Llicències oficials (AGPL v3 + CC BY-SA 4.0)
+│   ├── index.html                  # App Shell + Open Graph
+│   ├── public/favicon.svg          # Icona vectorial del projecte
+│   └── src/
+│       ├── App.jsx                 # Estat global, localStorage i flux de 8 passos
+│       ├── components/             # 8 pestanyes de l'assistent, Header i modal de centre
+│       └── utils/
+│           ├── solver.js           # Motor CSP multi-etapa amb gestió de conflictes
+│           ├── solverWorker.js     # Web Worker per a càlcul en segon pla
+│           ├── excelTemplate.js    # Generació i lectura de la plantilla de 6 fulls
+│           ├── exporters.js        # Exportadors PDF vectorial i Excel amb logotip
+│           └── validation.js       # Auditoria prèvia de càrrega horària i restriccions
+├── GUIA_US_USUARI.md               # Manual detallat pas a pas
+├── DOCUMENTACIO_TECNICA.md         # Especificacions tècniques del motor
+├── LICENSE                         # Llicència completa GNU AGPL v3
+└── docs/screenshots/               # Captures de pantalla per a la documentació
 ```
 
+</details>
+
+<details>
+<summary><strong>📥 Estructura de la plantilla Excel de 6 pestanyes</strong></summary>
+
+La plantilla `.xlsx` generada des de la barra superior estructura totes les dades del centre en 6 fulls:
+
+1. `1_INSTRUCCIONS` — Guia d'emplenament i exemples de format.
+2. `2_FRANGES` — Definició de franges horàries independents per a Infantil i Primària.
+3. `3_MESTRES` — Claustre amb especialitats i tutories entre parèntesis.
+4. `4_GRUPS_I_AULES` — Grups classe amb etapa (`Infantil` / `Primària`) i espais compartits.
+5. `5_ACTIVITATS` — Hores setmanals i durada per sessió (30m, 45m, 1h, etc.).
+6. `6_BLOQUEJOS` — Franges reservades (coordinacions, claustres, exclusives).
+
+</details>
+
 ---
 
-## 🗺️ Full de Ruta (Roadmap)
+## 📄 Llicència i autoria
 
-- [x] Suport Multi-Etapa per a Educació Infantil (I3-I5) i Educació Primària (1r-6è).
-- [x] Reorganització de plantilla Excel en 6 fulls estructurats.
-- [x] Motor de resolució CSP en segon pla mitjançant Web Workers.
-- [x] Suport per a mòduls de 45 minuts i sessions mixtes.
-- [x] Reordenació de franges amb Drag & Drop i auto-ordenació cronològica.
-- [x] Gestor personalitzable d'àmbits i matèries curriculars.
-- [ ] **Mòdul de Gàrdies i Substitucions:** Assignació diària de mestres de guàrdia davant d'ausències imprevistes.
-- [ ] **Exportació de Fulls de Guàrdia:** PDF diari automàtic de substitucions per a la cartel·lera de la sala de mestres.
-- [ ] **Sincronització iCal:** Exportació dels horaris en format de calendari estàndard per a Google Calendar / Outlook.
+© **David Cordones · 2026**
 
----
-
-## 📜 Autoria i Llicències
-
-* **Autor:** David Cordones
-* **Any:** 2026
-
-* **Llicència del codi:** [GNU Affero General Public License v3.0 (AGPL v3)](https://www.gnu.org/licenses/agpl-3.0.html). El codi és 100% lliure i obert.
-* **Llicència dels continguts educatius:** [Creative Commons Reconeixement-CompartirIgual 4.0 Internacional (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/).
-
-<p align="center">
-  <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">
-    <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg" alt="Llicència CC BY-SA 4.0" width="88" height="31" />
-  </a>
-  <br>
-  <strong>© David Cordones · 2026</strong><br>
-  <em>Generador d'Horaris Escolars per a centres educatius</em>
-</p>
+* **Codi font:** Llicenciat sota [**GNU AGPL v3**](LICENSE).
+* **Continguts i recursos pedagògics:** Llicenciats sota [**Creative Commons BY-SA 4.0**](https://creativecommons.org/licenses/by-sa/4.0/).
