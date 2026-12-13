@@ -1,5 +1,6 @@
 import React, { useRef } from "react";
-import { Calendar, Download, Upload, RefreshCw, Sparkles, Settings, FileSpreadsheet, FileUp } from "lucide-react";
+import { Calendar, Download, Upload, RefreshCw, Sparkles, Settings, FileSpreadsheet, FileUp, History } from "lucide-react";
+import { APP_VERSION } from "../utils/changelog";
 
 export default function Header({
   schoolSettings,
@@ -8,6 +9,7 @@ export default function Header({
   onLoadSample,
   onReset,
   onOpenSettingsModal,
+  onOpenChangelogModal,
   onDownloadExcelTemplate,
   onImportExcelTemplate
 }) {
@@ -61,13 +63,24 @@ export default function Header({
             </div>
           )}
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <h1 className="font-bold text-lg sm:text-xl tracking-tight text-white">
                 {schoolSettings?.institutionName || "Generador d'Horaris"}
               </h1>
-              <span className="px-2 py-0.5 text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-400/30 rounded-full font-mono">
-                {schoolSettings?.academicYear || "v3.2"}
-              </span>
+              {schoolSettings?.academicYear && (
+                <span className="px-2 py-0.5 text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-400/30 rounded-full font-mono">
+                  {schoolSettings.academicYear}
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={onOpenChangelogModal}
+                className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/30 hover:border-emerald-400/60 rounded-full font-mono transition cursor-pointer"
+                title="Veure l'historial de versions i comprovar actualitzacions"
+              >
+                <History className="w-3 h-3" aria-hidden="true" />
+                <span>v{APP_VERSION}</span>
+              </button>
             </div>
             <p className="text-xs text-slate-400">Generació client-side d'horaris escolars</p>
           </div>

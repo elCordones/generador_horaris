@@ -1,6 +1,6 @@
 # 📘 Guia d'Ús de l'Aplicació: Generador d'Horaris Escolars
 
-**Versió:** 3.4.0 Web (amb Suport Multi-Etapa per a Infantil I3-I5 i Primària 1r-6è)  
+**Versió:** 3.4.1 Web (amb Suport Multi-Etapa per a Infantil I3-I5 i Primària 1r-6è)  
 **Destinataris:** Equips directius, caps d'estudis i coordinadors pedagògics  
 
 ---
@@ -20,6 +20,7 @@ Benvingut/da al **Generador d'Horaris Escolars**, una aplicació web dissenyada 
 - **Logo Oficial del Centre:** Logotip personalitzat a les capçaleres de PDF i Excel.
 - **Motor en Segon Pla (Web Worker):** Calculador CSP 100% fluid.
 - **Edició Interactiva Drag & Drop i Desfer (`Ctrl+Z`):** Retocs manuals intuïtius.
+- **Historial de Versions i Actualitzacions:** Consulta les novetats de cada versió i comprova si hi ha una actualització publicada a GitHub Pages clicant la píndola **`v3.4.1`** a la capçalera o l'enllaç del peu de pàgina.
 
 ---
 

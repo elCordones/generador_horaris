@@ -2,6 +2,8 @@ import React, { useState, useEffect, useMemo } from "react";
 import Header from "./components/Header";
 import WizardNav from "./components/WizardNav";
 import SchoolSettingsModal from "./components/SchoolSettingsModal";
+import ChangelogModal from "./components/ChangelogModal";
+import { APP_VERSION } from "./utils/changelog";
 
 import TeachersTab from "./components/TeachersTab";
 import GroupsTab from "./components/GroupsTab";
@@ -94,6 +96,7 @@ export default function App() {
 
   const [activeStep, setActiveStep] = useState(1);
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
+  const [isChangelogModalOpen, setIsChangelogModalOpen] = useState(false);
 
   // Sync to localStorage
   useEffect(() => {
@@ -180,7 +183,7 @@ export default function App() {
 
   const handleSaveProjectJSON = () => {
     const data = {
-      version: "3.0",
+      version: APP_VERSION,
       timestamp: new Date().toISOString(),
       schoolSettings,
       days,
@@ -268,8 +271,15 @@ export default function App() {
         onLoadSample={handleLoadSampleData}
         onReset={handleReset}
         onOpenSettingsModal={() => setIsSettingsModalOpen(true)}
+        onOpenChangelogModal={() => setIsChangelogModalOpen(true)}
         onDownloadExcelTemplate={handleDownloadExcelTemplate}
         onImportExcelTemplate={handleImportExcelTemplate}
+      />
+
+      {/* Changelog & Updates Modal */}
+      <ChangelogModal
+        isOpen={isChangelogModalOpen}
+        onClose={() => setIsChangelogModalOpen(false)}
       />
 
       {/* School Settings Modal */}
@@ -397,11 +407,19 @@ export default function App() {
         </p>
         <p className="text-slate-400">
           Llicència del codi: <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener noreferrer" className="font-bold text-blue-400 hover:text-blue-300 underline">AGPL v3</a> · Contingut: <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" className="font-bold text-blue-400 hover:text-blue-300 underline inline-flex items-center gap-1">
-            <svg className="w-4 h-4 text-slate-300 shrink-0 fill-current" viewBox="0 0 24 24">
+            <svg className="w-4 h-4 text-slate-300 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm-1.8-10.7a1.9 1.9 0 0 1 1.4.6l-1 1a.7.7 0 0 0-.5-.3 1 1 0 0 0-1 1 1 1 0 0 0 1 1 .7.7 0 0 0 .5-.3l1 1a1.9 1.9 0 0 1-1.4.6 2.3 2.3 0 0 1-2.3-2.3 2.3 2.3 0 0 1 2.3-2.3zm4.5 0a1.9 1.9 0 0 1 1.4.6l-1 1a.7.7 0 0 0-.5-.3 1 1 0 0 0-1 1 1 1 0 0 0 1 1 .7.7 0 0 0 .5-.3l1 1a1.9 1.9 0 0 1-1.4.6 2.3 2.3 0 0 1-2.3-2.3 2.3 2.3 0 0 1 2.3-2.3z"/>
             </svg>
             <span>CC BY-SA 4.0</span>
-          </a>
+          </a> ·{" "}
+          <button
+            type="button"
+            onClick={() => setIsChangelogModalOpen(true)}
+            className="inline-flex items-center gap-1 text-slate-300 hover:text-blue-300 font-mono font-semibold underline decoration-slate-600 hover:decoration-blue-400 underline-offset-2 transition cursor-pointer"
+            title="Obrir l'historial de versions i comprovar actualitzacions"
+          >
+            v{APP_VERSION} · Historial de versions
+          </button>
         </p>
         <p className="text-[11px] text-slate-500 pt-0.5">
           Aquesta obra està sota llicència <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" className="underline hover:text-slate-300">CC BY-SA 4.0</a>

@@ -1,7 +1,7 @@
 # 🛠️ Documentació Tècnica: Generador d'Horaris Web (SPA)
 
-**Versió:** 3.4.0 (Client-Side SPA amb Suport Multi-Etapa Infantil/Primària, Web Worker & Plantilla Excel)  
-**Data d'actualització:** Juliol 2026  
+**Versió:** 3.4.1 (Client-Side SPA amb Suport Multi-Etapa Infantil/Primària, Web Worker, Plantilla Excel i Historial de Versions)  
+**Data d'actualització:** Desembre 2026  
 **Tecnologies principals:** React 19, Vite 8, Web Workers, ExcelJS, jsPDF, Tailwind CSS v4, Lucide Icons  
 
 ---
@@ -42,7 +42,15 @@ El **Generador d'Horaris** és una aplicació web d'una sola pàgina (*Single Pa
 
 ---
 
-## 🚀 5. Execució en Local i Producció
+## 📜 5. Historial de Versions i Comprovació d'Actualitzacions (`changelog.js` + `version.json`)
+
+- `web-app/src/utils/changelog.js`: Defineix `APP_VERSION`, `APP_CHANGELOG` i el comparador semàntic `isNewerVersion()`.
+- `web-app/public/version.json`: Manifest remot publicat a l'arrel de `dist/` consultat sense memòria cau (`cache: "no-store"`) per detectar noves versions a GitHub Pages.
+- `web-app/src/components/ChangelogModal.jsx`: Modal natiu `<dialog>` accessible des de la capçalera i el peu de pàgina amb renovació segura de la memòria cau sense alterar `localStorage`.
+
+---
+
+## 🚀 6. Execució en Local i Producció
 
 ```bash
 cd web-app

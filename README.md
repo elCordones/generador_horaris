@@ -9,7 +9,7 @@
 
   <p>
     <a href="https://elcordones.github.io/generador_horaris/"><img src="https://img.shields.io/badge/Demo-GitHub%20Pages-2563eb?style=flat-square&logo=githubpages&logoColor=white" alt="Demo GitHub Pages"></a>
-    <img src="https://img.shields.io/badge/Versi%C3%B3-3.4.0-0ea5e9?style=flat-square" alt="Versió 3.4.0">
+    <img src="https://img.shields.io/badge/Versi%C3%B3-3.4.1-0ea5e9?style=flat-square" alt="Versió 3.4.1">
     <img src="https://img.shields.io/badge/Motor-CSP%20Web%20Worker-10b981?style=flat-square&logo=react&logoColor=white" alt="React 19 + CSP Web Worker">
     <a href="LICENSE"><img src="https://img.shields.io/badge/Codi-AGPL%20v3-f97316?style=flat-square&logo=gnu&logoColor=white" alt="Llicència codi AGPL v3"></a>
     <a href="https://creativecommons.org/licenses/by-sa/4.0/"><img src="https://img.shields.io/badge/Continguts-CC%20BY--SA%204.0-64748b?style=flat-square&logo=creativecommons&logoColor=white" alt="CC BY-SA 4.0"></a>
@@ -110,11 +110,14 @@ generador_horaris/
 │   └── deploy.yml                  # CI/CD automàtic a GitHub Pages
 ├── web-app/
 │   ├── index.html                  # App Shell + Open Graph
-│   ├── public/favicon.svg          # Icona vectorial del projecte
+│   ├── public/
+│   │   ├── favicon.svg             # Icona vectorial del projecte
+│   │   └── version.json            # Manifest remot per comprovar actualitzacions
 │   └── src/
 │       ├── App.jsx                 # Estat global, localStorage i flux de 8 passos
-│       ├── components/             # 8 pestanyes de l'assistent, Header i modal de centre
+│       ├── components/             # 8 pestanyes de l'assistent, Header, configuració i ChangelogModal
 │       └── utils/
+│           ├── changelog.js        # Historial estructurat de versions i comparador semàntic
 │           ├── solver.js           # Motor CSP multi-etapa amb gestió de conflictes
 │           ├── solverWorker.js     # Web Worker per a càlcul en segon pla
 │           ├── excelTemplate.js    # Generació i lectura de la plantilla de 6 fulls

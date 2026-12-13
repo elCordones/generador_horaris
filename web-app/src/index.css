@@ -22,9 +22,18 @@
   background: #475569;
 }
 
+/* Native Modal Dialog Scroll Containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
 /* Print Styles */
 @media print {
-  header, nav, footer, button {
+  header, nav, footer, button, dialog {
     display: none !important;
   }
   body, main {
